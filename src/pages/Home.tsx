@@ -29,21 +29,25 @@ export default function Home() {
     retry: retryVideo,
   } = useSanityQuery<MediaVideo | null>(HOMEPAGE_VIDEO_QUERY)
 
-  const videoEmbedUrl = featuredVideo
+  const videoEmbedUrl = featuredVideo?.youtubeUrl
     ? youtubeEmbedUrl(featuredVideo.youtubeUrl)
     : null
 
   const videoId = videoEmbedUrl
-  ? new URL(videoEmbedUrl).pathname.split("/").pop()
-  : null
+    ? new URL(videoEmbedUrl).pathname.split("/").pop()
+    : null
 
   const videoThumbnail = videoId
     ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
     : null
 
+  const isUploadedVideo = Boolean(featuredVideo?.videoFileUrl)
+
   const videoSrc =
     featuredVideo && featurePlaying
-      ? youtubeEmbedUrl(featuredVideo.youtubeUrl, true)
+      ? isUploadedVideo
+        ? featuredVideo.videoFileUrl
+        : youtubeEmbedUrl(featuredVideo.youtubeUrl!, true)
       : null
 
   const videoTitle =
@@ -475,7 +479,7 @@ export default function Home() {
             </div>
           )}
 
-          {featuredVideo && videoEmbedUrl && !featurePlaying && (
+          {featuredVideo && (videoEmbedUrl || isUploadedVideo) && !featurePlaying && (
             <button
               type="button"
               className="absolute inset-0 w-full h-full overflow-hidden"
@@ -514,6 +518,26 @@ export default function Home() {
                 </p>
               </div>
             </button>
+          )}
+          
+          {featuredVideo && featurePlaying && (
+            isUploadedVideo ? (
+              <video
+                src={videoSrc ?? undefined}
+                controls
+                autoPlay
+                playsInline
+                className="absolute inset-0 w-full h-full object-contain bg-black"
+              />
+            ) : videoSrc ? (
+              <iframe
+                src={videoSrc}
+                title={videoTitle}
+                className="absolute inset-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : null
           )}
           </div>
         </div>
