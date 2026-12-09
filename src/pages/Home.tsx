@@ -10,7 +10,6 @@ import {
   DemoPostCard,
 } from "@/lib/ui"
 import MinistryCarousel from "@/components/MinistryCarousel"
-import CommunityBoard from "@/components/CommunityBoard"
 import useSanityQuery from "@/sanity/useSanityQuery"
 import {
   HOMEPAGE_VIDEO_QUERY,
@@ -54,7 +53,6 @@ export default function Home() {
   return (
     <>
       {/* home-hero */}
-
       <section
         id="about"
         className="transition-colors duration-300 home-hero home-hero-section-1"
@@ -117,100 +115,100 @@ export default function Home() {
         </div>
       </section>
 
-      {/* film */}
-
-      <section className="transition-colors duration-300 film film-section-1">
+      {/* missions */}
+      <section className="transition-colors duration-300 missions missions-section-1">
         <div className="max-w-6xl mx-auto px-6">
           <p
             {...attrs(
-              "film.paragraph-1",
-              "text-xs font-semibold tracking-widest uppercase mb-3 home-hero-section-1-text-1",
+              "missions.paragraph-1",
+              "text-xs font-semibold tracking-widest uppercase mb-2 home-hero-section-1-text-1",
             )}
-            data-i18n="film.paragraph-1"
+            data-i18n="missions.paragraph-1"
           >
-            {text("film.paragraph-1")}
+            {text("missions.paragraph-1")}
           </p>
-          <h2
-            {...attrs(
-              "film.heading-1",
-              "text-4xl font-bold mb-3 home-hero-section-1-title-1",
-            )}
-            data-i18n="film.heading-1"
-          >
-            {text("film.heading-1")}
-          </h2>
-          <p
-            {...attrs(
-              "film.paragraph-2",
-              "text-lg mb-10 max-w-2xl home-hero-section-1-text-2",
-            )}
-            data-i18n="film.paragraph-2"
-          >
-            {text("film.paragraph-2")}
-          </p>
-          <div className="relative w-full rounded-2xl overflow-hidden film-section-1-box-1">
-            {videoLoading && (
-            <div className="absolute inset-0 flex items-center justify-center">
-              Loading video…
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2
+                {...attrs(
+                  "missions.heading-1",
+                  "text-4xl font-bold home-hero-section-1-title-1",
+                )}
+                data-i18n="missions.heading-1"
+              >
+                {text("missions.heading-1")}
+              </h2>
+              <p
+                {...attrs(
+                  "missions.paragraph-2",
+                  "mt-2 text-base home-hero-section-1-text-2",
+                )}
+                data-i18n="missions.paragraph-2"
+              >
+                {text("missions.paragraph-2")}
+              </p>
             </div>
-          )}
-
-          {videoError && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <p>Unable to load the video.</p>
-              <button type="button" onClick={retryVideo}>
-                Try again
-              </button>
-            </div>
-          )}
-
-          {!videoLoading && !videoError && !featuredVideo && (
-            <div className="absolute inset-0 flex items-center justify-center">
-              No featured video has been published yet.
-            </div>
-          )}
-
-          {featuredVideo && videoEmbedUrl && !featurePlaying && (
-            <button
-              type="button"
-              className="absolute inset-0 w-full h-full overflow-hidden"
-              onClick={() => setFeaturePlaying(true)}
-              aria-label={label(
-                `Play ${videoTitle}`,
-                `播放 ${videoTitle}`,
+            <AppLink
+              {...attrs(
+                "missions.link-1",
+                "shrink-0 px-5 py-2.5 rounded text-sm font-semibold transition-opacity hover:opacity-80 programs-section-1-button-1",
               )}
+              href="contact.html"
+              data-i18n="missions.link-1"
             >
-              {videoThumbnail && (
-                <img
-                  src={videoThumbnail}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              )}
-
-              {/* Darken the thumbnail slightly so the text is readable. */}
-              <div className="absolute inset-0 bg-black/35" />
-
-              <div className="relative z-10 flex h-full flex-col items-center justify-center gap-4 px-6">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-black/60">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="white"
-                    aria-hidden="true"
-                  >
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                </div>
-
-                <p className="max-w-2xl text-center text-lg font-semibold text-white md:text-2xl">
-                  {videoTitle}
+              {text("missions.link-1")}
+            </AppLink>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {/* Bangladesh */}
+            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
+              <div className="text-4xl">🇧🇩</div>
+              <div>
+                <p className="font-bold text-base film-section-1-text-2">
+                  {text("missions.paragraph-3")}
+                </p>
+                <p className="text-sm mt-0.5 home-hero-section-1-text-2">
+                  {text("missions.paragraph-4")}
                 </p>
               </div>
-            </button>
-          )}
+              <span className="self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1">
+                {text("missions.label-1")}
+              </span>
+            </div>
+
+            {/* Malawi */}
+            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
+              <div className="text-4xl">🇲🇼</div>
+              <div>
+                <p className="font-bold text-base film-section-1-text-2">
+                  {text("missions.paragraph-11")}
+                </p>
+                <p className="text-sm mt-0.5 home-hero-section-1-text-2">
+                  {text("missions.paragraph-12")}
+                </p>
+              </div>
+              <span className="self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1">
+                {text("missions.label-5")}
+              </span>
+            </div>
+
+            {/* Taiwan Student Ministries */}
+            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
+              <div className="text-4xl">🇹🇼</div>
+              <div>
+                <p className="font-bold text-base film-section-1-text-2">
+                  {text("missions.paragraph-13")}
+                </p>
+                <p className="text-sm mt-0.5 home-hero-section-1-text-2">
+                  {text("missions.paragraph-14")}
+                </p>
+              </div>
+              <span className="self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1">
+                {text("missions.label-6")}
+              </span>
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -252,8 +250,8 @@ export default function Home() {
           <MinistryCards limit={3} />
         </div>
       </section>
-      {/* testimonies-preview */}
 
+      {/* testimonies-preview */}
       <section
         id="testimonies"
         className="transition-colors duration-300 testimonies-preview film-section-1"
@@ -425,189 +423,103 @@ export default function Home() {
         </div>
       </section>
 
-
-      <CommunityBoard />
-
-      {/* missions */}
-
-      <section className="transition-colors duration-300 missions missions-section-1">
+      {/* film */}
+      <section className="transition-colors duration-300 film film-section-1">
         <div className="max-w-6xl mx-auto px-6">
           <p
             {...attrs(
-              "missions.paragraph-1",
-              "text-xs font-semibold tracking-widest uppercase mb-2 home-hero-section-1-text-1",
+              "film.paragraph-1",
+              "text-xs font-semibold tracking-widest uppercase mb-3 home-hero-section-1-text-1",
             )}
-            data-i18n="missions.paragraph-1"
+            data-i18n="film.paragraph-1"
           >
-            {text("missions.paragraph-1")}
+            {text("film.paragraph-1")}
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2
-                {...attrs(
-                  "missions.heading-1",
-                  "text-4xl font-bold home-hero-section-1-title-1",
-                )}
-                data-i18n="missions.heading-1"
-              >
-                {text("missions.heading-1")}
-              </h2>
-              <p
-                {...attrs(
-                  "missions.paragraph-2",
-                  "mt-2 text-base home-hero-section-1-text-2",
-                )}
-                data-i18n="missions.paragraph-2"
-              >
-                {text("missions.paragraph-2")}
-              </p>
+          <h2
+            {...attrs(
+              "film.heading-1",
+              "text-4xl font-bold mb-3 home-hero-section-1-title-1",
+            )}
+            data-i18n="film.heading-1"
+          >
+            {text("film.heading-1")}
+          </h2>
+          <p
+            {...attrs(
+              "film.paragraph-2",
+              "text-lg mb-10 max-w-2xl home-hero-section-1-text-2",
+            )}
+            data-i18n="film.paragraph-2"
+          >
+            {text("film.paragraph-2")}
+          </p>
+          <div className="relative w-full rounded-2xl overflow-hidden film-section-1-box-1">
+            {videoLoading && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              Loading video…
             </div>
-            <AppLink
-              {...attrs(
-                "missions.link-1",
-                "shrink-0 px-5 py-2.5 rounded text-sm font-semibold transition-opacity hover:opacity-80 programs-section-1-button-1",
+          )}
+
+          {videoError && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <p>Unable to load the video.</p>
+              <button type="button" onClick={retryVideo}>
+                Try again
+              </button>
+            </div>
+          )}
+
+          {!videoLoading && !videoError && !featuredVideo && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              No featured video has been published yet.
+            </div>
+          )}
+
+          {featuredVideo && videoEmbedUrl && !featurePlaying && (
+            <button
+              type="button"
+              className="absolute inset-0 w-full h-full overflow-hidden"
+              onClick={() => setFeaturePlaying(true)}
+              aria-label={label(
+                `Play ${videoTitle}`,
+                `播放 ${videoTitle}`,
               )}
-              href="contact.html"
-              data-i18n="missions.link-1"
             >
-              {text("missions.link-1")}
-            </AppLink>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
-              <div className="text-4xl">{"🇧🇩"}</div>
-              <div>
-                <p
-                  {...attrs(
-                    "missions.paragraph-3",
-                    "font-bold text-base film-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-3"
-                >
-                  {text("missions.paragraph-3")}
-                </p>
-                <p
-                  {...attrs(
-                    "missions.paragraph-4",
-                    "text-sm mt-0.5 home-hero-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-4"
-                >
-                  {text("missions.paragraph-4")}
-                </p>
-              </div>
-              <span
-                {...attrs(
-                  "missions.label-1",
-                  "self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1",
-                )}
-                data-i18n="missions.label-1"
-              >
-                {text("missions.label-1")}
-              </span>
-            </div>
-            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
-              <div className="text-4xl">{"🇳🇦"}</div>
-              <div>
-                <p
-                  {...attrs(
-                    "missions.paragraph-5",
-                    "font-bold text-base film-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-5"
-                >
-                  {text("missions.paragraph-5")}
-                </p>
-                <p
-                  {...attrs(
-                    "missions.paragraph-6",
-                    "text-sm mt-0.5 home-hero-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-6"
-                >
-                  {text("missions.paragraph-6")}
+              {videoThumbnail && (
+                <img
+                  src={videoThumbnail}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+
+              {/* Darken the thumbnail slightly so the text is readable. */}
+              <div className="absolute inset-0 bg-black/35" />
+
+              <div className="relative z-10 flex h-full flex-col items-center justify-center gap-4 px-6">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-black/60">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="white"
+                    aria-hidden="true"
+                  >
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                </div>
+
+                <p className="max-w-2xl text-center text-lg font-semibold text-white md:text-2xl">
+                  {videoTitle}
                 </p>
               </div>
-              <span
-                {...attrs(
-                  "missions.label-2",
-                  "self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1",
-                )}
-                data-i18n="missions.label-2"
-              >
-                {text("missions.label-2")}
-              </span>
-            </div>
-            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
-              <div className="text-4xl">{"🇹🇼"}</div>
-              <div>
-                <p
-                  {...attrs(
-                    "missions.paragraph-7",
-                    "font-bold text-base film-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-7"
-                >
-                  {text("missions.paragraph-7")}
-                </p>
-                <p
-                  {...attrs(
-                    "missions.paragraph-8",
-                    "text-sm mt-0.5 home-hero-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-8"
-                >
-                  {text("missions.paragraph-8")}
-                </p>
-              </div>
-              <span
-                {...attrs(
-                  "missions.label-3",
-                  "self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1",
-                )}
-                data-i18n="missions.label-3"
-              >
-                {text("missions.label-3")}
-              </span>
-            </div>
-            <div className="rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-1 film-section-1-box-4">
-              <div className="text-4xl">{"🌏"}</div>
-              <div>
-                <p
-                  {...attrs(
-                    "missions.paragraph-9",
-                    "font-bold text-base film-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-9"
-                >
-                  {text("missions.paragraph-9")}
-                </p>
-                <p
-                  {...attrs(
-                    "missions.paragraph-10",
-                    "text-sm mt-0.5 home-hero-section-1-text-2",
-                  )}
-                  data-i18n="missions.paragraph-10"
-                >
-                  {text("missions.paragraph-10")}
-                </p>
-              </div>
-              <span
-                {...attrs(
-                  "missions.label-4",
-                  "self-start text-xs font-semibold px-2.5 py-0.5 rounded-full missions-section-1-label-1",
-                )}
-                data-i18n="missions.label-4"
-              >
-                {text("missions.label-4")}
-              </span>
-            </div>
+            </button>
+          )}
           </div>
         </div>
       </section>
-
+      
       {/* get-involved */}
-
       <section
         id="donate"
         className="relative overflow-hidden get-involved get-involved-section-1"

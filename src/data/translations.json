@@ -385,14 +385,14 @@
       },
       "film.paragraph-1": {
         "text": {
-          "en": "Our Story",
-          "zh": "影片介紹"
+          "en": "Stories & Highlights",
+          "zh": "事工故事與近況"
         }
       },
       "film.heading-1": {
         "text": {
-          "en": "Meet LCMM Ministries",
-          "zh": "認識 LCMM 事工"
+          "en": "Recent from the Field",
+          "zh": "最新分享"
         }
       },
       "film.paragraph-2": {
@@ -405,8 +405,8 @@
           ]
         },
         "text": {
-          "en": "Watch this short film to see how LCMM uses medical ministry to share God's love across the world.",
-          "zh": "透過這部短片，認識我們如何以醫療事工在世界各地傳揚主愛。"
+          "en": "See how LCMM's medical missions and ministry partnerships are making a difference.",
+          "zh": "透過影片認識北美路加的醫療宣教與事工合作。"
         }
       },
       "film.iframe-1": {
@@ -847,8 +847,8 @@
       },
       "missions.heading-1": {
         "text": {
-          "en": "Active Mission Fields",
-          "zh": "活躍宣教事工"
+          "en": "Where We Serve",
+          "zh": "服事地區"
         }
       },
       "missions.paragraph-2": {
@@ -861,8 +861,8 @@
           ]
         },
         "text": {
-          "en": "Your giving directly funds these ongoing mission efforts.",
-          "zh": "您的奉獻直接支持這些正在進行中的工場。"
+          "en": "LCMM partners with missionaries, churches, and local organizations to support medical missions and student ministries.",
+          "zh": "北美路加與宣教士、教會及當地機構配搭，支持醫療宣教與學生事工。"
         }
       },
       "missions.link-1": {
@@ -975,6 +975,42 @@
           "zh": "● 進行中"
         }
       },
+      "missions.paragraph-11": {
+        "text": {
+          "en": "Malawi",
+          "zh": "馬拉威"
+        }
+      },
+      "missions.paragraph-12": {
+        "text": {
+          "en": "Supporting medical missions and healthcare partnerships.",
+          "zh": "支持醫療宣教及醫療合作事工。"
+        }
+      },
+      "missions.label-5": {
+        "text": {
+          "en": "● Active",
+          "zh": "● 進行中"
+        }
+      },
+      "missions.paragraph-13": {
+        "text": {
+          "en": "Student Ministries in Taiwan",
+          "zh": "台灣學生事工"
+        }
+      },
+      "missions.paragraph-14": {
+        "text": {
+          "en": "Equipping students to connect Christian faith, service, and healthcare.",
+          "zh": "培育學生將基督信仰、服事與醫療專業結合。"
+        }
+      },
+      "missions.label-6": {
+        "text": {
+          "en": "● Active",
+          "zh": "● 進行中"
+        }
+      },
       "get-involved.heading-1": {
         "text": {
           "en": "Your support transforms lives.",
@@ -991,8 +1027,8 @@
           ]
         },
         "text": {
-          "en": "Every donation goes directly to medical missions and community programs, helping more of those in need.",
-          "zh": "您的每一份奉獻都將直接用於醫療傳道及社區服務，幫助更多有需要的人。"
+          "en": "Your support helps LCMM continue its medical missions, care for missionaries, and equip the next generation.",
+          "zh": "您的支持幫助北美路加持續推動醫療宣教、關懷宣教士，並培育下一代。"
         }
       },
       "get-involved.link-1": {
