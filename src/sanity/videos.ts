@@ -1,8 +1,11 @@
+
 export type MediaVideo = {
   _id: string
   titleEn?: string
   titleZh?: string
-  youtubeUrl: string
+  youtubeUrl?: string
+  videoFileUrl?: string
+  videoFileName?: string
   descriptionEn?: string
   descriptionZh?: string
 }
@@ -11,12 +14,14 @@ export const HOMEPAGE_VIDEO_QUERY = `*[
   _type == "mediaVideo" &&
   isActive == true &&
   featuredOnHomepage == true &&
-  defined(youtubeUrl)
+  (defined(youtubeUrl) || defined(videoFile.asset))
 ] | order(sortOrder asc, _createdAt desc)[0]{
   _id,
   titleEn,
   titleZh,
   youtubeUrl,
+  "videoFileUrl": videoFile.asset->url,
+  "videoFileName": videoFile.asset->originalFilename,
   descriptionEn,
   descriptionZh
 }`
